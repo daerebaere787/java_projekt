@@ -31,3 +31,10 @@ Game (Swing-UI), Player (Spielzustand), Story (Kapitel und Missionen), Venue (B�
 
 ## Grenzen
 Illustrationen sind programmierte Vektorgrafiken. Songs und Alben sind Spielfortschritt, keine exportierbaren Musikaufnahmen. Tournee und Verträge sind vereinfachte Simulationen. Audio auf Windows muss vor Ort getestet werden.
+
+## Version 4 – Choose your path
+- 20 Gitarren mit detaillierten, stilisierten Vektorzeichnungen und fiktiven Modellnamen. Alte Inventar-Indizes bleiben erhalten.
+- Band-Geschichte: nach dem ersten Gig Club- oder Indie-Route wählen; optionale Rivalen-, Radio- und Van-Missionen.
+- Rhythmus: 60–140 BPM, 4/4, ein Takt Einzählen, zwei Takte spielen. Viertel, Achtel, Triolen, Sechzehntel. SPACE wird während der sichtbaren Session abgefangen, auch wenn ein Menüknopf vorher den Fokus hatte. Halten zählt nicht mehrfach. Falsche Schläge reduzieren die Wertung. Ab 6/8 Wertung zählt eine Studioaufnahme als Song (keine echte Audiodatei).
+- Hintergrundmusik: synthetisierte Instrumental-Loops je nach Szene. Während Rhythmusaufgaben nur Metronom und Anschläge, damit der Takt klar bleibt. Sound-Schalter deaktiviert alles.
+- Windows-Audio und interaktives UI müssen auf dem Zielgerät getestet werden.

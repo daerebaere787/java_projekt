@@ -8,11 +8,12 @@ public class Player {
     final boolean[] band=new boolean[3];
     int songs, albums, tours, contract, amp, pedal, rhythmBest;
     int events;
+    int route; boolean duel,radio,van;
     final boolean[] owned = new boolean[Gear.CATALOG.length];
     public Player() { owned[0] = true; }
     int level() { return java.util.stream.IntStream.range(0, Venue.ALL.length).filter(i -> xp >= Venue.ALL[i].xp()).max().orElse(0)+1; }
     String rank() { return new String[]{"Garagenmusiker", "Strassenmusiker", "Nachwuchsband", "Clubmusiker", "Rockband", "Festivalband", "Tourmusiker", "Arena-Star", "Weltstar", "Gitarrenlegende"}[level()-1]; }
-    boolean unlocked(int i) { return xp >= Venue.ALL[i].xp() && fans >= Venue.ALL[i].fans() && (i==0 || wins[i-1]>0); }
+    boolean unlocked(int i) { return xp >= Venue.ALL[i].xp() && fans >= Venue.ALL[i].fans() && (i==0 || wins[i-1]>0 || (i==2&&route==2&&wins[0]>0) || (i==3&&route==1&&wins[1]>0) || (i==6&&van&&wins[4]>0)); }
     int reward(int base) { return base * (100 + Gear.CATALOG[equipped].bonus() + amp*10 + (contract==1?10:0)) / 100; }
     boolean buy(int i) {
         if (owned[i] || money < Gear.CATALOG[i].price()) return false;
@@ -26,6 +27,7 @@ public class Player {
         p.setProperty("sound",Boolean.toString(sound)); p.setProperty("bestCombo",Integer.toString(bestCombo));
         p.setProperty("name",name);p.setProperty("bandName",bandName);
         for(int i=0;i<band.length;i++)p.setProperty("band"+i,Boolean.toString(band[i]));
+        p.setProperty("branch",route+","+duel+","+radio+","+van);
         p.setProperty("career",songs+","+albums+","+tours+","+contract+","+amp+","+pedal+","+rhythmBest+","+events);
         return p;
     }
@@ -41,6 +43,7 @@ public class Player {
         for(int i=0;i<a.band.length;i++)a.band[i]=Boolean.parseBoolean(p.getProperty("band"+i,"false"));
         String[] c=p.getProperty("career","0,0,0,0,0,0,0,0").split(",");
         a.songs=Integer.parseInt(c[0]);a.albums=Integer.parseInt(c[1]);a.tours=Integer.parseInt(c[2]);a.contract=Integer.parseInt(c[3]);a.amp=Integer.parseInt(c[4]);a.pedal=Integer.parseInt(c[5]);a.rhythmBest=Integer.parseInt(c[6]);a.events=Integer.parseInt(c[7]);
+        String[] b=p.getProperty("branch","0,false,false,false").split(",");a.route=Integer.parseInt(b[0]);a.duel=Boolean.parseBoolean(b[1]);a.radio=Boolean.parseBoolean(b[2]);a.van=Boolean.parseBoolean(b[3]);
         return a;
     }
 }
