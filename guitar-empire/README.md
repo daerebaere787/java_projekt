@@ -1,4 +1,4 @@
-# Guitar Empire 7.0 — Road to Legend
+# Guitar Empire 8.0 — Road to Legend
 
 Java-Schulprojekt: eine Musik-Karrieresimulation mit Griffbrett-, Rhythmus- und Gedächtnistraining sowie einem eigenen kleinen Tonstudio. Keine echte E-Gitarre nötig. Alles läuft mit Java 17 oder neuer (Swing und Java Sound, ohne externe Bibliotheken).
 
@@ -7,6 +7,15 @@ Java-Schulprojekt: eine Musik-Karrieresimulation mit Griffbrett-, Rhythmus- und 
 ```bash
 java -jar GuitarEmpire.jar
 ```
+
+## Version 8: freier Karrierefortschritt und Instrumenten-Redesign
+
+- `CareerAccess` ist die einzige Freischaltungslogik für Übersicht, Karriere und Startbutton. Eine gewonnene Vorgängerbühne bzw. eine gültige alternative Route und die Storymission reichen aus. XP und Fans sind weiterhin Fortschrittswerte, aber keine zusätzlichen Sperren. Bereits gewonnene Bühnen sind stets wiederholbar; alte Spielstände werden unverändert eingelesen.
+- Jede Konzertkarte zeigt die einzelnen Voraussetzungen mit Status. Bei offener Storymission führt eine Schaltfläche direkt zu Band/Studio oder Management. Nach einem Sieg erscheint der direkte Weiter-Button, wenn die nächste Bühne bereit ist.
+- Die Karrierestufe in der Kopfzeile entspricht der höchsten tatsächlich verfügbaren oder absolvierten Bühne. Der XP-Rang bleibt separat bestehen.
+- 32 Gitarren mit 17 unterscheidbaren Modellfamilien und neu gezeichneten Korpusformen, Kopfplatten, Griffbretteinlagen, Pickups, Brücken, Reglern und Lackierungen. IDs, Preise und fiktive Modellnamen bleiben erhalten. Original-Vektorillustrationen, keine Fotos.
+- Langsame, mitgelieferte Stereo-Instrumentals in Training, Studio und Konzerten; optionaler externer Soundtrack nur im Menü. Die Timing-Begleitung bleibt synchron. Windows-Audiohardware wurde nicht getestet.
+- `bash test.sh` führt alle Logiktests aus; `xvfb-run -a java -Dguitar.empire.safeMode=true -cp out CareerUiTest` prüft den tatsächlichen Konzertbutton unter einer grafischen Umgebung. `UiSmokeTest` prüft Navigation und Songaufnahme.
 
 ## Version 7: Road to Legend
 
@@ -17,25 +26,13 @@ java -jar GuitarEmpire.jar
 - Gitarrenshop mit Namenssuche, Sortierung nach Preis/Bonus/Name, Soundprofil und bestehenden Filtern. Verbesserte visuelle Gestaltung und Übersicht.
 - Die alte synthetische Hintergrundmusik wurde vollständig aus dem Live-Mixer entfernt. 147 sample-basierte Gitarrentöne (49 Tonhöhen × 3 Klangfarben) werden aus dem mitgelieferten Soundfont gerendert und als PCM-Daten mitgeliefert. Sie sind auch ohne Internet verfügbar. Stereoausgabe mit Mono-Fallback, kleiner angeforderter Puffer, unabhängige Lautstärken und sanfte Absenkung der Musik während der Gitarrentöne. Kein aktives Warten mehr auf Audio-Treiberpuffer. Die tatsächliche Windows-Latenz muss auf dem Zielgerät geprüft werden.
 
-### Kostenlose Hintergrundmusik installieren (optional, Internet erforderlich)
+### Hintergrundmusik (Version 8, ohne Download)
 
-Die externe Musik ist in dieser ZIP nicht enthalten: Die Downloadserver waren aus der Entwicklungsumgebung nicht erreichbar. Im Spiel unter **Profil & Optionen → Audio & Timing → Kostenlose Musik herunterladen (CC0)** klicken oder in Git Bash aus dem Projektordner ausführen:
+Fünf eigene Instrumental-Arrangements sind bereits in `assets/music` und in der JAR enthalten. Sie wurden mit dem vorhandenen Soundfont TimGM6mb als Stereo-WAV-Dateien gerendert. Training: 66 BPM, Studio: 70 BPM, kleine Bühnen: 74 BPM, grosse Bühnen: 80 BPM, Menü: 88 BPM. Beim eigentlichen Rhythmusspiel pausiert der freie Soundtrack, während die Begleitung aus Bass, Schlagzeug und leisen Akkorden dem eingestellten Metronomtempo folgt. Die Lautstärken bleiben unabhängig regelbar.
 
-```bash
-java -cp GuitarEmpire.jar MusicLibrary
-```
+Optional kann im Audio Lab die CC0-Menümusik „Rock Theme 3“ (Umplix, https://opengameart.org/content/rock-theme-3) heruntergeladen werden; sie ersetzt nur die Menümusik. Bei fehlender Internetverbindung bleibt der mitgelieferte Soundtrack aktiv. Die langsamen Übungs- und Konzertstücke werden nicht durch externe Dateien ersetzt. Das optionale Herunterladen der Originaldatei konnte in der Entwicklungsumgebung nicht geprüft werden.
 
-Der Installer lädt die fünf WAV-Dateien direkt von den nachstehend dokumentierten Originalquellen in den Benutzerordner `~/.guitar-empire-music` (Windows: im Benutzerordner, nicht im Git-Repository). Beim nächsten Start werden sie automatisch geladen. Fehlende oder unlesbare Titel bleiben stumm. Die Musik wird nach Szene gewechselt; mehrere Konzertorte teilen sich einen Track. Rhythmusübungen und Aufnahmen pausieren die freie Hintergrundmusik, damit Metronom, Anschläge und optionale Begleitung synchron bleiben. Die Downloadfunktion wurde implementiert, aber wegen fehlender Netzwerkverbindung nicht mit den Originaldateien ausgeführt.
-
-Manuelle Alternative: Original-WAV-Dateien von den Quellen herunterladen, in den angegebenen Dateinamen umbenennen und in `~/.guitar-empire-music` speichern:
-
-| Dateiname | Titel / Urheber | Quelle (CC0 laut Originalseite) |
-|---|---|---|
-| menu.wav | Rock Theme 3 – Umplix | https://opengameart.org/content/rock-theme-3 (rock_theme_3_loop_.wav) |
-| training.wav | Space Ranger – Nostromo | https://opengameart.org/content/music-loop-strong-downtempo-seamless (space_ranger_seamless_loop.wav) |
-| studio.wav | First Level – Umplix | https://opengameart.org/content/first-level (training_stage.wav) |
-| club.wav | Rock Music – Umplix | https://opengameart.org/content/rock-music-0 (umplixs_rock.wav) |
-| stadium.wav | Unchained Destiny – nene | https://opengameart.org/content/unchained-destiny-rock (unchained_destiny_loop.wav) |
+`tools/render_music.py` dokumentiert die Arrangements und ermöglicht das erneute Rendern mit Python, NumPy, FluidSynth und dem mitgelieferten Soundfont. Zum Spielen sind diese Werkzeuge nicht nötig.
 
 Die Lizenz- und Herkunftsdokumentation der Gitarren-Samples sowie die Original-Soundfont-Datei und das Skript zur Erzeugung befinden sich unter `licenses/soundfont-source/`. Die Samples sind GPL-2-lizenzierte, separat dokumentierte Audiodaten. Zur Ausführung sind weder Python noch FluidSynth erforderlich.
 
@@ -48,7 +45,7 @@ Die Lizenz- und Herkunftsdokumentation der Gitarren-Samples sowie die Original-S
 - Energie, Bandvertrauen, Ruf und Spieltage; jeder Stadt-Auftrag kann einmal pro Tag gebucht werden. Die Gebühr und Energie werden bei Annahme abgezogen, auch bei Abbruch.
 - Vier zusätzliche, zusammenhängende Story-Episoden mit zwei möglichen Enden, einer Indie- und einer Club-Handlung sowie Entscheidungen mit finanziellen und sozialen Konsequenzen.
 - Weitere Crew-Gespräche nach erfolgreichen Jobs. Offene Backstage-Entscheidungen aus der Hauptgeschichte bleiben gespeichert.
-- Die zehn ursprünglichen Bühnen bleiben erhalten. Bestimmte Bühnen können alternativ durch Stadtruf freigeschaltet werden (XP, Fans und Kapitelmissionen gelten weiterhin).
+- Die zehn ursprünglichen Bühnen bleiben erhalten. Bestimmte Bühnen können alternativ durch Stadtruf freigeschaltet werden (seit Version 8 gelten die sichtbar ausgewiesenen Kapitelmissionen und Vorgängerbedingungen; XP und Fans sind Richtwerte).
 - Merchandising: Shirts einkaufen und bei erfolgreichen Auftritten verkaufen. Veröffentlichte Musik bringt simulierte Streaming-Einnahmen beim Tageswechsel.
 - Gemeinsame Proben erhöhen das Vertrauen. Ab 85 % Vertrauen gibt es 10 % zusätzliche Basisgage im Hauptkonzert.
 
@@ -111,3 +108,9 @@ Der GUI-Test nutzt einen temporären Spielstand und sendet echte Leertasten-Erei
 ## Grenzen
 
 Die Gitarren, Bühnen und Figuren sind eigene programmierte Illustrationen, keine Fotos oder 3D-Modelle. Die Gitarrentöne basieren auf einem Soundfont, nicht auf einer eigenen echten Gitarrenaufnahme. Externe Hintergrundmusik ist optional und benötigt einen Download. Die Stadt ist ein Hub mit Auftragskarten, keine frei begehbare 3D-Welt. Die Hauptgeschichte hat weiterhin feste Kapitelziele, die Stadtgeschichte bietet alternative Routen. Streaming, Sponsoring, Tourneen und Merch sind Spielsimulationen. WAV-Export enthält sample-basierte Noten und optional Begleitung, keine echte Mikrofonaufnahme. Latenz und subjektiver Klang müssen auf dem Windows-Zielgerät geprüft werden.
+
+## Startdiagnose (7.0.1)
+
+`java -jar GuitarEmpire.jar` startet das Spiel ohne vorherigen Musikdownload.
+`java -jar GuitarEmpire.jar --safe-mode` startet ohne Audioausgabe und ohne Laden des Soundtracks. Der Spielstand wird nicht zurückgesetzt.
+Startmeldungen und Fehler werden in `guitar-empire-startup.log` im Benutzerordner protokolliert.

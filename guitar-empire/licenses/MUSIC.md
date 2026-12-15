@@ -1,0 +1,3 @@
+# Guitar Empire 8 – bundled soundtrack
+
+Five original four-bar instrumental arrangements made for this project, documented in `tools/render_music.py` and rendered as 44.1 kHz stereo PCM WAV. No third-party song composition or commercial recording is included in these tracks. The arrangements are supplied for free use and modification with the project. Instrument samples are from the existing TimGM6mb soundfont; its original copyright notices, GPL-2 license and source SF2 are supplied in `soundfont-source/`. The rendered audio is distributed with the same license notices as the existing guitar PCM assets. Optional external CC0 menu music, if downloaded by the player, is separate and not redistributed in this archive.

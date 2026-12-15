@@ -8,7 +8,7 @@ public class GameTest {
         for(int s=0;s<6;s++)for(int f=0;f<=24;f++)check(Fretboard.note(s,f).equals(Fretboard.NOTES[Fretboard.midi(s,f)%12]));
         Player p=new Player(); check(!p.buy(1)); p.money=300; check(p.buy(1)); check(p.money==100); check(!p.buy(1));
         p.equipped=1; check(p.reward(100)==110); p.xp=100; check(p.level()==2);
-        check(p.unlocked(0));check(!p.unlocked(1));p.wins[0]=1;check(!p.unlocked(1));p.fans=8;check(p.unlocked(1));
+        check(p.unlocked(0));check(!p.unlocked(1));p.wins[0]=1;check(!p.unlocked(1));p.fans=8;check(!p.unlocked(1));p.band[0]=true;check(p.unlocked(1));
         p.sound=false;p.bestCombo=7;
         Player q=Player.from(p.data()); check(q.money==100 && q.equipped==1 && q.owned[1] && q.level()==2);check(q.wins[0]==1&&!q.sound&&q.bestCombo==7);
         java.util.Properties old=new java.util.Properties();old.setProperty("stats","100,0,0,0,0,0,0");check(Player.from(old).sound);

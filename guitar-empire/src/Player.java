@@ -22,7 +22,7 @@ public class Player {
     public Player() { owned[0] = true; }
     int level() { return java.util.stream.IntStream.range(0, Venue.ALL.length).filter(i -> xp >= Venue.ALL[i].xp()).max().orElse(0)+1; }
     String rank() { return new String[]{"Garagenmusiker", "Strassenmusiker", "Nachwuchsband", "Clubmusiker", "Rockband", "Festivalband", "Tourmusiker", "Arena-Star", "Weltstar", "Gitarrenlegende"}[level()-1]; }
-    boolean unlocked(int i) { return xp >= Venue.ALL[i].xp() && fans >= Venue.ALL[i].fans() && (i==0 || wins[i-1]>0 || (i==2&&route==2&&wins[0]>0) || (i==3&&route==1&&wins[1]>0) || (i==6&&van&&wins[4]>0) || (i==3&&world.reputation>=15&&wins[0]>0) || (i==5&&world.reputation>=30&&wins[3]>0) || (i==7&&world.reputation>=45&&wins[4]>0) || (i==8&&world.reputation>=65&&wins[6]>0)); }
+    boolean unlocked(int i) { return CareerAccess.open(this,i); }
     int reward(int base) { return base * (100 + Gear.CATALOG[equipped].bonus() + amp*10 + (contract==1?10:0) + (world.trust>=85?10:0)) / 100; }
     boolean buy(int i) {
         if (owned[i] || money < Gear.CATALOG[i].price()) return false;
