@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Properties;
 public class Player {
     int money = 100, xp = 0, fans = 0, correct = 0, attempts = 0, concerts = 0, equipped = 0;
@@ -9,6 +11,9 @@ public class Player {
     int songs, albums, tours, contract, amp, pedal, rhythmBest;
     int events;
     int route; boolean duel,radio,van;
+    int perfect, bestHype;                       // perfekte Konzerte, höchste Stimmung
+    final List<String> songTitles=new ArrayList<>(); final List<Integer> songScores=new ArrayList<>();
+    final List<String> albumTitles=new ArrayList<>(); final List<Integer> albumCharts=new ArrayList<>();
     final boolean[] owned = new boolean[Gear.CATALOG.length];
     public Player() { owned[0] = true; }
     int level() { return java.util.stream.IntStream.range(0, Venue.ALL.length).filter(i -> xp >= Venue.ALL[i].xp()).max().orElse(0)+1; }
@@ -19,6 +24,22 @@ public class Player {
         if (owned[i] || money < Gear.CATALOG[i].price()) return false;
         money -= Gear.CATALOG[i].price(); owned[i] = true; return true;
     }
+    /** Hält Titellisten und Zähler zusammen (alte Spielstände kennen nur die Zähler). */
+    void syncDisco(){
+        while(songTitles.size()>songs){songTitles.remove(songTitles.size()-1);songScores.remove(songScores.size()-1);}
+        while(songTitles.size()<songs){songTitles.add("Frühes Demo "+(songTitles.size()+1));songScores.add(6);}
+        while(albumTitles.size()>albums){albumTitles.remove(albumTitles.size()-1);albumCharts.remove(albumCharts.size()-1);}
+        while(albumTitles.size()<albums){albumTitles.add("Album "+(albumTitles.size()+1));albumCharts.add(50);}
+    }
+    void addSong(String title,int score){syncDisco();songs++;songTitles.add(Songbook.clean(title,40));songScores.add(score);}
+    double albumAverageStars(int album){syncDisco();double sum=0;for(int i=album*3;i<album*3+3&&i<songScores.size();i++)sum+=Songbook.stars(songScores.get(i));return sum/3.0;}
+    void addAlbum(String title,int chart){syncDisco();albums++;albumTitles.add(Songbook.clean(title,40));albumCharts.add(chart);}
+    int ownedCount(){int n=0;for(boolean b:owned)if(b)n++;return n;}
+    boolean fullBand(){return band[0]&&band[1]&&band[2];}
+    /** Bonussekunden durch Bandmitglieder (Sam). */
+    int bonusSeconds(){return band[1]?8:0;}
+    /** Jules sorgt für mehr Fans. */
+    int fanPercent(){return band[2]?125:100;}
     Properties data() {
         Properties p = new Properties();
         p.setProperty("stats", money+","+xp+","+fans+","+correct+","+attempts+","+concerts+","+equipped);
@@ -29,8 +50,15 @@ public class Player {
         for(int i=0;i<band.length;i++)p.setProperty("band"+i,Boolean.toString(band[i]));
         p.setProperty("branch",route+","+duel+","+radio+","+van);
         p.setProperty("career",songs+","+albums+","+tours+","+contract+","+amp+","+pedal+","+rhythmBest+","+events);
+        p.setProperty("extra",perfect+","+bestHype);
+        syncDisco();
+        StringBuilder sb=new StringBuilder();for(int i=0;i<songTitles.size();i++){if(i>0)sb.append('|');sb.append(Songbook.clean(songTitles.get(i),40)).append('~').append(songScores.get(i));}
+        p.setProperty("disco.songs",sb.toString());
+        sb=new StringBuilder();for(int i=0;i<albumTitles.size();i++){if(i>0)sb.append('|');sb.append(Songbook.clean(albumTitles.get(i),40)).append('~').append(albumCharts.get(i));}
+        p.setProperty("disco.albums",sb.toString());
         return p;
     }
+    static int clamp(int v,int lo,int hi){return Math.max(lo,Math.min(hi,v));}
     static Player from(Properties p) {
         Player a = new Player(); String[] s = p.getProperty("stats").split(",");
         a.money=Integer.parseInt(s[0]); a.xp=Integer.parseInt(s[1]); a.fans=Integer.parseInt(s[2]);
@@ -44,6 +72,18 @@ public class Player {
         String[] c=p.getProperty("career","0,0,0,0,0,0,0,0").split(",");
         a.songs=Integer.parseInt(c[0]);a.albums=Integer.parseInt(c[1]);a.tours=Integer.parseInt(c[2]);a.contract=Integer.parseInt(c[3]);a.amp=Integer.parseInt(c[4]);a.pedal=Integer.parseInt(c[5]);a.rhythmBest=Integer.parseInt(c[6]);a.events=Integer.parseInt(c[7]);
         String[] b=p.getProperty("branch","0,false,false,false").split(",");a.route=Integer.parseInt(b[0]);a.duel=Boolean.parseBoolean(b[1]);a.radio=Boolean.parseBoolean(b[2]);a.van=Boolean.parseBoolean(b[3]);
+        if(s.length<7||c.length<8)throw new IllegalArgumentException("Spielstand unvollständig");
+        // Werte begrenzen: beschädigte oder manipulierte Dateien sollen das Spiel nicht aus dem Gleichgewicht bringen
+        a.route=clamp(a.route,0,2);a.contract=clamp(a.contract,0,2);a.amp=clamp(a.amp,0,3);a.pedal=clamp(a.pedal,0,3);
+        a.tours=clamp(a.tours,0,1);a.songs=Math.max(0,a.songs);a.albums=Math.max(0,a.albums);a.rhythmBest=clamp(a.rhythmBest,0,8);a.events=Math.max(0,a.events);
+        try{String[] e=p.getProperty("extra","0,0").split(",");a.perfect=Math.max(0,Integer.parseInt(e[0].strip()));a.bestHype=clamp(Integer.parseInt(e[1].strip()),0,100);}catch(RuntimeException ex){a.perfect=0;a.bestHype=0;}
+        readList(p.getProperty("disco.songs",""),a.songTitles,a.songScores,3,5+3);
+        readList(p.getProperty("disco.albums",""),a.albumTitles,a.albumCharts,1,999);
+        a.syncDisco();
         return a;
+    }
+    private static void readList(String raw,List<String> titles,List<Integer> values,int lo,int hi){
+        if(raw.isBlank())return;
+        for(String entry:raw.split("\\|")){int i=entry.lastIndexOf('~');if(i<1)continue;try{int v=clamp(Integer.parseInt(entry.substring(i+1).strip()),lo,hi);titles.add(Songbook.clean(entry.substring(0,i),40));values.add(v);}catch(NumberFormatException ignored){}}
     }
 }

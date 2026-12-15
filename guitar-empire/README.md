@@ -1,4 +1,4 @@
-# Guitar Empire 3.0 – Road to Rockstar
+# Guitar Empire 5.0 – Road to Rockstar
 
 Java-Schulprojekt: eine Karriere-Simulation mit Gitarren-Griffbrett- und Rhythmus-Training. Keine echte Gitarre nötig. Java 17+ (Swing, keine externen Bibliotheken).
 
@@ -11,7 +11,10 @@ mkdir -p out
 javac -encoding UTF-8 -d out src/*.java tests/*.java
 java -cp out GameTest
 java -cp out ExpansionTest
-jar --create --file GuitarEmpire.jar --main-class Main -C out .
+java -cp out Version4Test
+java -cp out Version5Test
+mkdir -p build && javac -encoding UTF-8 -d build src/*.java
+jar --create --file GuitarEmpire.jar --main-class Main -C build .
 java -jar GuitarEmpire.jar
 ```
 
@@ -38,3 +41,30 @@ Illustrationen sind programmierte Vektorgrafiken. Songs und Alben sind Spielfort
 - Rhythmus: 60–140 BPM, 4/4, ein Takt Einzählen, zwei Takte spielen. Viertel, Achtel, Triolen, Sechzehntel. SPACE wird während der sichtbaren Session abgefangen, auch wenn ein Menüknopf vorher den Fokus hatte. Halten zählt nicht mehrfach. Falsche Schläge reduzieren die Wertung. Ab 6/8 Wertung zählt eine Studioaufnahme als Song (keine echte Audiodatei).
 - Hintergrundmusik: synthetisierte Instrumental-Loops je nach Szene. Während Rhythmusaufgaben nur Metronom und Anschläge, damit der Takt klar bleibt. Sound-Schalter deaktiviert alles.
 - Windows-Audio und interaktives UI müssen auf dem Zielgerät getestet werden.
+
+## Version 5 – Encore
+Gleiche Idee (Karriere von der Garage ins Stadion, Griffbrett und Rhythmus trainieren), aber mit mehr Spielgefühl:
+
+- **Publikumsstimmung:** Im Konzert füllt sich eine Stimmungsanzeige (Kühl, Warm, Heiss, Euphorie, Ekstase). Treffer und Combos heizen an, Fehler und Zögern kühlen ab. Die höchste erreichte Stufe gibt bis zu +40 % Gage und Fans. Bühne und Publikum reagieren sichtbar (stärkeres Licht, Arme in der Luft, Funken).
+- **Vier Fragetypen:** Note finden, Note auf einer bestimmten Saite finden, Note erkennen und Intervalle (z. B. „Welche Note liegt eine Quinte über C?"). Spätere Bühnen mischen mehr Typen und schwierigere Intervalle.
+- **Bandperks:** Mia halbiert den Stimmungsverlust bei Fehlern, Sam gibt 8 Sekunden mehr Zeit, Jules bringt 25 % mehr Fans.
+- **Diskografie:** Jeder aufgenommene Song bekommt einen Titel und Sterne aus der Studio-Wertung. Alben haben einen Titel, ein aus dem Titel erzeugtes Cover und einen Chartplatz. Gute Songs bringen Bonusfans.
+- **Presse:** Nach jedem Konzert erscheint eine Kritik, abhängig von Trefferquote und Stimmung.
+- **Backstage:** Sechs Ereignisse mit je zwei Entscheidungen, teils mit Risiko. Jede Wahl hat eigene Folgen und einen Ergebnistext.
+- **Erfolge:** Zwölf statt sechs, mit Fortschrittsanzeige (Perfekter Abend, Ekstase, Volle Besetzung, Plattensammler, Gitarrensammler, Taktgefühl).
+- **Akkorde & Skalen:** Nach dem Prüfen leuchten die richtigen Töne auf dem Griffbrett.
+
+### Behobene Fehler
+- Das Fenster liess sich nicht schliessen, wenn das Speichern fehlschlug. Jetzt gibt es eine Rückfrage.
+- Ein beschädigter Spielstand wurde beim nächsten Speichern stillschweigend überschrieben. Jetzt wird er als `.guitar-empire.properties.defekt` gesichert.
+- Gespeichert wird nun über eine Temp-Datei, damit ein Absturz den Spielstand nicht halb geschrieben zurücklässt.
+- Beim Laden werden Werte begrenzt (Verstärker, Pedal, Vertrag, Route usw.), damit manipulierte oder kaputte Dateien nichts aus dem Gleichgewicht bringen.
+- Die drei Backstage-Texte hatten dieselben Belohnungen und `new Random()` wurde bei jedem Aufruf neu erzeugt.
+- Training gab unbegrenzt XP und Geld. Pro Runde gibt es jetzt höchstens 12 belohnte Antworten.
+- Rhythmus: Es zählt der Zeitpunkt des Tastendrucks statt der Verarbeitung, am Ende wurde kurz „Takt 3" angezeigt, Duell und Radio zählten nicht für den Highscore, und die Steuerleiste passte nicht zum dunklen Design.
+- Namen ändern: Abbrechen beim Spielernamen fragte trotzdem nach dem Bandnamen.
+- Nach dem letzten Konzert zeigte die Übersicht weiterhin ein „Nächstes Ziel".
+- Layout: Konzertseite, Seitenleiste und Karriereliste waren unterschiedlich ausgerichtet, der Fortschrittsbalken war weiss, die Theorie-Seite hatte ein überdehntes Dropdown und helle Standardknöpfe.
+- Der Akkord-Check zeigte die Rückmeldung der vorherigen Auswahl weiter an.
+
+Alte Spielstände (v2 bis v4) laden weiter. Songs und Alben aus älteren Ständen bekommen Platzhaltertitel.
