@@ -1,0 +1,2 @@
+The guitar PCM assets in assets/guitar are rendered from TimGM6mb.sf2 (Tim Brechbill, 2004; David Bolton, 2010), distributed under GPL version 2. These audio assets are supplied under GPL-2. The original soundfont, license, upstream copyright notice and regeneration script are provided here. The separate Java application reads the audio files as data. No FluidSynth installation is required to run the game.
+To regenerate the audio assets on Linux: python3 render_samples.py TimGM6mb.sf2 ../../assets/guitar (requires NumPy and libfluidsynth.so.3).

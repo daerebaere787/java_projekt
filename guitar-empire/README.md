@@ -1,4 +1,4 @@
-# Guitar Empire 6.0 — Backstage City
+# Guitar Empire 7.0 — Road to Legend
 
 Java-Schulprojekt: eine Musik-Karrieresimulation mit Griffbrett-, Rhythmus- und Gedächtnistraining sowie einem eigenen kleinen Tonstudio. Keine echte E-Gitarre nötig. Alles läuft mit Java 17 oder neuer (Swing und Java Sound, ohne externe Bibliotheken).
 
@@ -8,7 +8,39 @@ Java-Schulprojekt: eine Musik-Karrieresimulation mit Griffbrett-, Rhythmus- und 
 java -jar GuitarEmpire.jar
 ```
 
-## Was neu ist
+## Version 7: Road to Legend
+
+- Sechs Hauptbereiche statt 17 Menüpunkten. Untermenüs bündeln die vorhandenen Spielmodi; kein Modus wurde entfernt.
+- Fretboard Academy: Garage und Street Stage verwenden nur die tiefen E- und A-Saiten; ab Open Mic kommt D dazu, ab Rock Hall G, ab National Tour B, ab World Tour die hohe e-Saite. Die Garage fragt nur natürliche Noten ab. Das freie Griffbrett bleibt vollständig nutzbar. Alle Saitenstufen können freiwillig geübt werden.
+- Neuer Konzert-Soundcheck und Wahl zwischen Standard-Set und einer schwierigeren Zugabe (12 Sekunden weniger Zeit, ein zusätzlicher notwendiger Treffer, 25 % mehr Gage im Erfolgsfall).
+- Bandplan: wähle pro Spieltag ein persönliches Ziel (Training, Konzert/Stadt-Auftrag oder neuer Song), erfülle es und hole einmalig Geld, XP, Fans und Vertrauen ab. Tagesziel und Belohnung werden gespeichert.
+- Gitarrenshop mit Namenssuche, Sortierung nach Preis/Bonus/Name, Soundprofil und bestehenden Filtern. Verbesserte visuelle Gestaltung und Übersicht.
+- Die alte synthetische Hintergrundmusik wurde vollständig aus dem Live-Mixer entfernt. 147 sample-basierte Gitarrentöne (49 Tonhöhen × 3 Klangfarben) werden aus dem mitgelieferten Soundfont gerendert und als PCM-Daten mitgeliefert. Sie sind auch ohne Internet verfügbar. Stereoausgabe mit Mono-Fallback, kleiner angeforderter Puffer, unabhängige Lautstärken und sanfte Absenkung der Musik während der Gitarrentöne. Kein aktives Warten mehr auf Audio-Treiberpuffer. Die tatsächliche Windows-Latenz muss auf dem Zielgerät geprüft werden.
+
+### Kostenlose Hintergrundmusik installieren (optional, Internet erforderlich)
+
+Die externe Musik ist in dieser ZIP nicht enthalten: Die Downloadserver waren aus der Entwicklungsumgebung nicht erreichbar. Im Spiel unter **Profil & Optionen → Audio & Timing → Kostenlose Musik herunterladen (CC0)** klicken oder in Git Bash aus dem Projektordner ausführen:
+
+```bash
+java -cp GuitarEmpire.jar MusicLibrary
+```
+
+Der Installer lädt die fünf WAV-Dateien direkt von den nachstehend dokumentierten Originalquellen in den Benutzerordner `~/.guitar-empire-music` (Windows: im Benutzerordner, nicht im Git-Repository). Beim nächsten Start werden sie automatisch geladen. Fehlende oder unlesbare Titel bleiben stumm. Die Musik wird nach Szene gewechselt; mehrere Konzertorte teilen sich einen Track. Rhythmusübungen und Aufnahmen pausieren die freie Hintergrundmusik, damit Metronom, Anschläge und optionale Begleitung synchron bleiben. Die Downloadfunktion wurde implementiert, aber wegen fehlender Netzwerkverbindung nicht mit den Originaldateien ausgeführt.
+
+Manuelle Alternative: Original-WAV-Dateien von den Quellen herunterladen, in den angegebenen Dateinamen umbenennen und in `~/.guitar-empire-music` speichern:
+
+| Dateiname | Titel / Urheber | Quelle (CC0 laut Originalseite) |
+|---|---|---|
+| menu.wav | Rock Theme 3 – Umplix | https://opengameart.org/content/rock-theme-3 (rock_theme_3_loop_.wav) |
+| training.wav | Space Ranger – Nostromo | https://opengameart.org/content/music-loop-strong-downtempo-seamless (space_ranger_seamless_loop.wav) |
+| studio.wav | First Level – Umplix | https://opengameart.org/content/first-level (training_stage.wav) |
+| club.wav | Rock Music – Umplix | https://opengameart.org/content/rock-music-0 (umplixs_rock.wav) |
+| stadium.wav | Unchained Destiny – nene | https://opengameart.org/content/unchained-destiny-rock (unchained_destiny_loop.wav) |
+
+Die Lizenz- und Herkunftsdokumentation der Gitarren-Samples sowie die Original-Soundfont-Datei und das Skript zur Erzeugung befinden sich unter `licenses/soundfont-source/`. Die Samples sind GPL-2-lizenzierte, separat dokumentierte Audiodaten. Zur Ausführung sind weder Python noch FluidSynth erforderlich.
+
+## Was aus Version 6 erhalten bleibt
+
 
 ### Freie Karriere in Backstage City
 - Zehn rhythmische Aufträge in acht Stadtbezirken, von kleinen Jam-Sessions bis zum eigenen Festival.
@@ -37,11 +69,11 @@ java -jar GuitarEmpire.jar
 - Riff-Memory mit drei Schwierigkeitsgraden, Noten- und Positionsgedächtnis, einem Replay und drei Versuchen.
 - Erweiterter Akkord- und Tonleitertrainer (13 Übungen).
 - Überarbeitete Startseite, Stadtkarte, Shop, Crew-Porträts, Konzertkulissen, Timing-Highway, Management und 17 Erfolge.
-- Neue Gitarrensynthese mit drei Toncharakteren (Clean, Crunch, High Gain), 14 Musikvarianten, unabhängige Musik-/Instrumentenlautstärke und kleiner angeforderter Mixer-Puffer. Töne werden vorgeneriert. Die tatsächliche Latenz hängt weiterhin von Windows und dem Audiotreiber ab.
+- Drei Toncharaktere (Clean, Crunch, High Gain), unabhängige Musik-/Instrumentenlautstärke und kleiner angeforderter Mixer-Puffer. Version 7 ersetzt die bisherige Synthese mit sample-basierten Tönen.
 
 ## Spielstand
 
-`~/.guitar-empire.properties` (Windows: im Benutzerordner). Version 5 wird gelesen und neue Felder werden ergänzt. Die ZIP enthält keinen Spielstand. Vor dem ersten Start der neuen Version empfiehlt sich eine Kopie der vorhandenen Datei. Speichern erfolgt über eine temporäre Datei; ein beschädigter Spielstand wird nach Möglichkeit als `.defekt` gesichert.
+`~/.guitar-empire.properties` (Windows: im Benutzerordner). Version 5 und 6 werden gelesen und neue Felder werden ergänzt. Die ZIP enthält keinen Spielstand. Vor dem ersten Start der neuen Version empfiehlt sich eine Kopie der vorhandenen Datei. Speichern erfolgt über eine temporäre Datei; ein beschädigter Spielstand wird nach Möglichkeit als `.defekt` gesichert.
 
 ## Kompilieren und testen (Git Bash)
 
@@ -61,6 +93,7 @@ java -cp out ExpansionTest
 java -cp out Version4Test
 java -cp out Version5Test
 java -cp out Version6Test
+java -cp out Version7Test
 # optional: echter GUI-Test; braucht Desktop und darf nicht im Hintergrund getippt werden
 java -cp out UiSmokeTest
 ```
@@ -77,4 +110,4 @@ Der GUI-Test nutzt einen temporären Spielstand und sendet echte Leertasten-Erei
 
 ## Grenzen
 
-Die Gitarren, Bühnen und Figuren sind eigene programmierte Illustrationen, keine Fotos oder 3D-Modelle. Die Gitarrentöne und Musik sind synthetisiert, keine Samples realer Instrumente. Die Stadt ist ein Hub mit Auftragskarten, keine frei begehbare 3D-Welt. Die Hauptgeschichte hat weiterhin feste Kapitelziele, die Stadtgeschichte bietet alternative Routen. Streaming, Sponsoring, Tourneen und Merch sind Spielsimulationen. WAV-Export enthält synthetische Noten und optional Begleitung, keine echte Mikrofonaufnahme. Latenz und subjektiver Klang müssen auf dem Windows-Zielgerät geprüft werden.
+Die Gitarren, Bühnen und Figuren sind eigene programmierte Illustrationen, keine Fotos oder 3D-Modelle. Die Gitarrentöne basieren auf einem Soundfont, nicht auf einer eigenen echten Gitarrenaufnahme. Externe Hintergrundmusik ist optional und benötigt einen Download. Die Stadt ist ein Hub mit Auftragskarten, keine frei begehbare 3D-Welt. Die Hauptgeschichte hat weiterhin feste Kapitelziele, die Stadtgeschichte bietet alternative Routen. Streaming, Sponsoring, Tourneen und Merch sind Spielsimulationen. WAV-Export enthält sample-basierte Noten und optional Begleitung, keine echte Mikrofonaufnahme. Latenz und subjektiver Klang müssen auf dem Windows-Zielgerät geprüft werden.

@@ -44,7 +44,12 @@ public final class Question {
     }
 
     public static Question make(Random r, Kind kind, int venue, int maxFret) {
-        int s = r.nextInt(6), f = r.nextInt(maxFret + 1);
+        return make(r, kind, venue, maxFret, Curriculum.strings(venue), venue == 0 && kind != Kind.INTERVAL);
+    }
+
+    static Question make(Random r, Kind kind, int venue, int maxFret, int count, boolean naturalOnly) {
+        int s = 6-count+r.nextInt(count), f = r.nextInt(maxFret + 1);
+        while(naturalOnly && !Curriculum.natural(s,f)) { s=6-count+r.nextInt(count); f=r.nextInt(maxFret+1); }
         String note = Fretboard.note(s, f);
         switch (kind) {
             case STRING:
