@@ -18,7 +18,7 @@ public class Main {
     public static void main(String[] args){
         boolean safe=Arrays.asList(args).contains("--safe-mode");
         if(safe)System.setProperty("guitar.empire.safeMode","true");
-        log("Guitar Empire 8.0 | Java "+System.getProperty("java.version")+" | "+System.getProperty("os.name")+" | safe mode: "+safe,null);
+        log("Guitar Empire 9.0 | Java "+System.getProperty("java.version")+" | "+System.getProperty("os.name")+" | safe mode: "+safe,null);
         Thread.setDefaultUncaughtExceptionHandler((t,e)->log("Unbehandelter Fehler: "+t.getName(),e));
         SwingUtilities.invokeLater(()->{
             try{

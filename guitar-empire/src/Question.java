@@ -67,6 +67,11 @@ public final class Question {
         }
     }
 
+    static Question at(Kind kind,int s,int f){String note=Fretboard.note(s,f);return switch(kind){
+        case IDENTIFY -> new Question(kind,s,f,note,"Welche Note ist markiert?");
+        case STRING -> new Question(kind,s,f,note,"Finde "+note+" auf der "+STRING_NAMES[s]+"-Saite");
+        default -> new Question(Kind.FIND,s,f,note,"Finde die Note "+note);
+    };}
     public static Question forRound(Random r, int venue, int round, int maxFret) {
         Kind[] rot = rotation(venue);
         return make(r, rot[round % rot.length], venue, maxFret);

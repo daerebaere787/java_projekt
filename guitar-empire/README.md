@@ -1,4 +1,4 @@
-# Guitar Empire 8.0 — Road to Legend
+# Guitar Empire 9.0 — Encore
 
 Java-Schulprojekt: eine Musik-Karrieresimulation mit Griffbrett-, Rhythmus- und Gedächtnistraining sowie einem eigenen kleinen Tonstudio. Keine echte E-Gitarre nötig. Alles läuft mit Java 17 oder neuer (Swing und Java Sound, ohne externe Bibliotheken).
 
@@ -7,6 +7,18 @@ Java-Schulprojekt: eine Musik-Karrieresimulation mit Griffbrett-, Rhythmus- und 
 ```bash
 java -jar GuitarEmpire.jar
 ```
+
+## Version 9: Encore — Lernen, Rhythmus, Manufaktur und Feinschliff
+
+Diese Version baut auf der Version 8 auf und behält die zehn Bühnen, alle 32 Gitarren, Storypfade, Songs, die Stadt und alle bisherigen Speicherfelder bei. Die sechs Hauptmenüs bleiben erhalten. Die neuen Funktionen sind in die bestehenden Bereiche integriert.
+
+- **Persönliches Training:** 12 Fragen pro Einheit, nach Karrierebereich (zuerst E/A, dann D, G, B und e). Der Lernstand merkt sich korrekte und falsche Antworten je Saite und Bund. Schwächere Positionen erhalten bei der Auswahl ein höheres Gewicht. Eine sichere Position benötigt mindestens drei Versuche und mindestens 75 % Trefferquote. Die Lernkarte zeigt neue, unsichere und sichere Positionen; Klick spielt den jeweiligen Ton. Alte Spielstände beginnen mit leerer Lernkarte, da die früheren Statistiken keine Positionen enthielten. Die Abschlussseite zeigt die Fehler und die tatsächlich verdiente Übungsbelohnung.
+- **Live-Rhythmus-Set:** Ab Open Mic stehen neben Standard- und Zugabe-Konzerten auch vier Takte rhythmischer Live-Auftritt zur Verfügung. Mit zunehmender Bühne werden Tempo und Notenwert anspruchsvoller. Nettotreffer (richtige Anschläge abzüglich Extras) bestimmen die Bewertung und werden proportional auf die Konzertwertung umgerechnet. Ein erfolgreiches Set schaltet dieselben Storyschritte frei wie das Griffbrettkonzert. Sterne und Bestleistung je Bühne werden gespeichert; bei früheren Abschlüssen ohne Leistungsdaten erscheint ein entsprechender Hinweis.
+- **Empire Manufaktur:** Optional ab City Festival oder 30 Stadtruf. Gründung CHF 2'500. Gestalte Namen, Bauform und Lackierung deiner eigenen Signature-Gitarre; sechs Formen und sechs Finishes. Eine Serie besteht aus vier Gitarren für CHF 600. Pro neuem Spieltag verkaufen sich abhängig von der Fanzahl ein bis vier Gitarren zu je CHF 350, sofern Lagerware vorhanden ist. Die Manufaktur ist eine eigenständige Geschäftssimulation, kein weiteres ausrüstbares Katalogmodell; sie ist keine Voraussetzung für die Karriere.
+- **Übersicht und Komfort:** Direkte Weiterführung zur nächsten Bühne oder fehlenden Storymission, Bühnenfortschritt statt XP-Scheinbarriere, neue Karten, kompaktere Übersichten, optische Sektionsbanner, weitere Bühnenfiguren und feinere Produktpräsentation. F1–F6 wechseln die Hauptbereiche. Das Griffbrett lässt sich auch mit Tab, Pfeiltasten und Enter bedienen.
+- **Studio & Shop:** Im Riff-Labor können bis zu 50 Bearbeitungsschritte rückgängig gemacht werden. Albumproduktion zeigt die vorhandenen unveröffentlichten Songs; die Kaufbuttons prüfen das verfügbare Geld. Der Shop zeigt die Differenz zur ausgerüsteten Gitarre, und Kauf/Ausrüstung ist direkt in der Detailansicht möglich. Tonproben und Songwiedergabe stellen anschliessend den vorherigen Gitarrenklang und die passende Hintergrundmusik wieder her.
+- **Audio:** Fünf längere, neue acht­taktige Arrangements mit unterschiedlichen Harmonien (Training 64 BPM, Studio 70 BPM, Club 74 BPM, Stadion 80 BPM, Menü 88 BPM). Die Stücke wurden mit dem mitgelieferten Soundfont offline gerendert. Kurze Überblendungen zwischen Szenen und eine sanftere Lautstärkeabsenkung während der Gitarrenanschläge. Im Audio Lab gibt es eine Kalibrierung: nach vier Schlägen achtmal mitklopfen; der Median der gemessenen Abweichungen ist ein Vorschlag für den Timing-Offset. Sie misst die kombinierte Reaktions-/Ausgabelatenz, keine reine Hardwarelatenz.
+- **Tests:** `bash test.sh` prüft die bisherigen Versionen plus `Version9Test`. Unter einer grafischen Umgebung prüfen `CareerUiTest`, `UiSmokeTest` und `Version9UiTest` Freischaltung, echte Leertastenaufnahme, 12-Fragen-Training, die Manufaktur-Schaltflächen und den Rhythmuskonzert-Abschluss. Die letzten drei Tests laufen ohne Audiohardware im abgesicherten Modus: `xvfb-run -a java -Dguitar.empire.safeMode=true -cp out Version9UiTest`. Unter Windows einfach `java -Dguitar.empire.safeMode=true -cp out Version9UiTest` (Git Bash). Windows-Treiber, Audioausgabe und subjektiver Klang müssen weiterhin am Zielgerät getestet werden.
 
 ## Version 8: freier Karrierefortschritt und Instrumenten-Redesign
 
@@ -28,7 +40,7 @@ java -jar GuitarEmpire.jar
 
 ### Hintergrundmusik (Version 8, ohne Download)
 
-Fünf eigene Instrumental-Arrangements sind bereits in `assets/music` und in der JAR enthalten. Sie wurden mit dem vorhandenen Soundfont TimGM6mb als Stereo-WAV-Dateien gerendert. Training: 66 BPM, Studio: 70 BPM, kleine Bühnen: 74 BPM, grosse Bühnen: 80 BPM, Menü: 88 BPM. Beim eigentlichen Rhythmusspiel pausiert der freie Soundtrack, während die Begleitung aus Bass, Schlagzeug und leisen Akkorden dem eingestellten Metronomtempo folgt. Die Lautstärken bleiben unabhängig regelbar.
+Seit Version 9 sind die Arrangements länger; für die ursprüngliche Version 8 galt: Fünf eigene Instrumental-Arrangements sind bereits in `assets/music` und in der JAR enthalten. Sie wurden mit dem vorhandenen Soundfont TimGM6mb als Stereo-WAV-Dateien gerendert. Training: 66 BPM, Studio: 70 BPM, kleine Bühnen: 74 BPM, grosse Bühnen: 80 BPM, Menü: 88 BPM. Beim eigentlichen Rhythmusspiel pausiert der freie Soundtrack, während die Begleitung aus Bass, Schlagzeug und leisen Akkorden dem eingestellten Metronomtempo folgt. Die Lautstärken bleiben unabhängig regelbar.
 
 Optional kann im Audio Lab die CC0-Menümusik „Rock Theme 3“ (Umplix, https://opengameart.org/content/rock-theme-3) heruntergeladen werden; sie ersetzt nur die Menümusik. Bei fehlender Internetverbindung bleibt der mitgelieferte Soundtrack aktiv. Die langsamen Übungs- und Konzertstücke werden nicht durch externe Dateien ersetzt. Das optionale Herunterladen der Originaldatei konnte in der Entwicklungsumgebung nicht geprüft werden.
 

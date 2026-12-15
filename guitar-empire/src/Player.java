@@ -4,6 +4,7 @@ import java.util.Properties;
 public class Player {
     int money = 100, xp = 0, fans = 0, correct = 0, attempts = 0, concerts = 0, equipped = 0;
     final int[] wins = new int[Venue.ALL.length];
+    final int[] bestPerformance=new int[Venue.ALL.length];
     boolean sound = true;
     int bestCombo = 0;
     String name="Alex", bandName="Guitar Empire";
@@ -12,6 +13,8 @@ public class Player {
     int events, riffs;
     final World world=new World();
     final BandPlan plan=new BandPlan();
+    final Mastery mastery=new Mastery();
+    final SignatureWorkshop workshop=new SignatureWorkshop();
     final java.util.Map<Integer,Take> takes=new java.util.HashMap<>();
     int musicVolume=45, guitarVolume=85, timingOffset=0, pendingBackstage=0;
     int route; boolean duel,radio,van;
@@ -48,7 +51,7 @@ public class Player {
         Properties p = new Properties();
         p.setProperty("stats", money+","+xp+","+fans+","+correct+","+attempts+","+concerts+","+equipped);
         for(int i=0;i<owned.length;i++) p.setProperty("owned"+i, Boolean.toString(owned[i]));
-        for(int i=0;i<wins.length;i++) p.setProperty("wins"+i, Integer.toString(wins[i]));
+        for(int i=0;i<wins.length;i++){p.setProperty("wins"+i, Integer.toString(wins[i]));p.setProperty("performance"+i,Integer.toString(bestPerformance[i]));}
         p.setProperty("sound",Boolean.toString(sound)); p.setProperty("bestCombo",Integer.toString(bestCombo));
         p.setProperty("name",name);p.setProperty("bandName",bandName);
         for(int i=0;i<band.length;i++)p.setProperty("band"+i,Boolean.toString(band[i]));
@@ -60,7 +63,7 @@ public class Player {
         p.setProperty("disco.songs",sb.toString());
         sb=new StringBuilder();for(int i=0;i<albumTitles.size();i++){if(i>0)sb.append('|');sb.append(Songbook.clean(albumTitles.get(i),40)).append('~').append(albumCharts.get(i));}
         p.setProperty("disco.albums",sb.toString());
-        world.write(p);plan.write(p);p.setProperty("audio",musicVolume+","+guitarVolume+","+timingOffset);p.setProperty("pendingBackstage",""+pendingBackstage);p.setProperty("riffs",""+riffs);
+        world.write(p);plan.write(p);mastery.write(p);workshop.write(p);p.setProperty("audio",musicVolume+","+guitarVolume+","+timingOffset);p.setProperty("pendingBackstage",""+pendingBackstage);p.setProperty("riffs",""+riffs);
         takes.forEach((i,t)->p.setProperty("take."+i,t.encode()));
         return p;
     }
@@ -71,7 +74,7 @@ public class Player {
         a.correct=Integer.parseInt(s[3]); a.attempts=Integer.parseInt(s[4]); a.concerts=Integer.parseInt(s[5]); a.equipped=Integer.parseInt(s[6]);
         for(int i=1;i<a.owned.length;i++) a.owned[i]=Boolean.parseBoolean(p.getProperty("owned"+i));
         if(a.money<0 || a.xp<0 || a.fans<0 || a.correct<0 || a.attempts<a.correct || a.concerts<0 || a.equipped<0 || a.equipped>=a.owned.length || !a.owned[a.equipped]) throw new IllegalArgumentException("Ungültiger Spielstand");
-        for(int i=0;i<a.wins.length;i++) a.wins[i]=Math.max(0,Integer.parseInt(p.getProperty("wins"+i,"0")));
+        for(int i=0;i<a.wins.length;i++) {a.wins[i]=Math.max(0,Integer.parseInt(p.getProperty("wins"+i,"0")));try{a.bestPerformance[i]=clamp(Integer.parseInt(p.getProperty("performance"+i,"0")),0,100);}catch(NumberFormatException ignored){}}
         a.sound=Boolean.parseBoolean(p.getProperty("sound","true")); a.bestCombo=Math.max(0,Integer.parseInt(p.getProperty("bestCombo","0")));
         a.name=p.getProperty("name","Alex");a.bandName=p.getProperty("bandName","Guitar Empire");
         for(int i=0;i<a.band.length;i++)a.band[i]=Boolean.parseBoolean(p.getProperty("band"+i,"false"));
@@ -85,7 +88,7 @@ public class Player {
         try{String[] e=p.getProperty("extra","0,0").split(",");a.perfect=Math.max(0,Integer.parseInt(e[0].strip()));a.bestHype=clamp(Integer.parseInt(e[1].strip()),0,100);}catch(RuntimeException ex){a.perfect=0;a.bestHype=0;}
         readList(p.getProperty("disco.songs",""),a.songTitles,a.songScores,3,5+3);
         readList(p.getProperty("disco.albums",""),a.albumTitles,a.albumCharts,1,999);
-        a.syncDisco();a.world.read(p);a.plan.read(p);
+        a.syncDisco();a.world.read(p);a.plan.read(p);a.mastery.read(p);a.workshop.read(p);
         try{String[] av=p.getProperty("audio","45,85,0").split(",");a.musicVolume=clamp(Integer.parseInt(av[0]),0,100);a.guitarVolume=clamp(Integer.parseInt(av[1]),0,100);a.timingOffset=clamp(Integer.parseInt(av[2]),-200,200);a.pendingBackstage=clamp(Integer.parseInt(p.getProperty("pendingBackstage","0")),0,100);a.riffs=Math.max(0,Integer.parseInt(p.getProperty("riffs","0")));}catch(RuntimeException ignored){}
         for(int i=0;i<a.songs;i++){Take t=Take.decode(p.getProperty("take."+i,""));if(t!=null)a.takes.put(i,t);}
         return a;
