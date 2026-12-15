@@ -19,6 +19,18 @@ public record Gear(String name, int price, int bonus, String description, int co
         new Gear("Fendor Strata Sunburst",2300,58,"Klassisches Sunburst-Finish.",0xc76a25,0),
         new Gear("Libson Des Pablo Black",5000,75,"Schwarzer Lack und Goldhardware.",0x212127,3),
         new Gear("P.R. Smith Emerald",6500,85,"Grüne Decke mit Holzmaserung.",0x197b55,6),
-        new Gear("Empire Doublecut",15000,120,"Exklusives Signature-Modell.",0x733b94,4)
+        new Gear("Empire Doublecut",15000,120,"Exklusives Signature-Modell.",0x733b94,4),
+        new Gear("Fendor Mustang",650,24,"Kompakter Offset • Surf Rock",0xf5d3ae,9),
+        new Gear("Libson Firebird",2700,60,"Reverse-Korpus • Mini-Humbucker",0xa44d28,8),
+        new Gear("Eppiphone Riviera",1550,45,"Semi-Hollow • Vintage Blues",0xb23c37,7),
+        new Gear("Ibanezzi AZ",2100,55,"Moderne Superstrat • HSS",0xd6c6a6,5),
+        new Gear("Jacksen King V",3900,72,"Symmetrische V • Metal",0xe8e8ed,2),
+        new Gear("Fendor Strata Olympic",3200,66,"Cremeweiss • Ahornhals",0xf4e6c6,0),
+        new Gear("Libson Des Pablo Honey",4800,78,"Flamed Maple • Honey Burst",0xde942b,3),
+        new Gear("P.R. Smith Violet 24",5300,82,"Violet Burst • Bird Inlays",0x763eb2,6),
+        new Gear("Gretschie Jet",2600,58,"Schwarz • Filtertron",0x23242d,3),
+        new Gear("Ibanezzi Iceman",3100,64,"Kantiger Korpus • Heavy Rock",0xbdb9ce,8),
+        new Gear("Fendor Telecast Butterscotch",1900,52,"Blonde Ash • Blackguard",0xe5ad50,1),
+        new Gear("Empire Aurora",22000,145,"Exklusive Midnight Edition",0x326d9e,6)
     };
 }
